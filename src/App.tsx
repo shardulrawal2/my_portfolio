@@ -500,7 +500,7 @@ const Hero = () => {
             className="relative w-56 h-72 md:w-80 md:h-[450px] overflow-hidden hero-image shrink-0 rounded-full md:rounded-[100px] z-10 border-4 border-bg-container shadow-2xl my-4 md:my-0"
           >
             <img 
-              src="https://tmpfiles.org/dl/31174728/whatsappimage2026-03-29at11.14.44am.jpeg" 
+              src="/my_photo.jpeg" 
               alt="Shardul Rawal" 
               className="w-full h-full object-cover object-top"
               referrerPolicy="no-referrer"
