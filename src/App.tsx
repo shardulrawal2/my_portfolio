@@ -583,7 +583,7 @@ const ResumeModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void
         <div className="w-full md:w-1/3 bg-bg-container text-text-primary p-8 overflow-y-auto custom-scrollbar border-r border-border-color print:overflow-visible print:w-1/3">
           <div className="flex justify-center mb-8">
             <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-text-primary/20 shadow-lg">
-              <img src="https://tmpfiles.org/dl/31174728/whatsappimage2026-03-29at11.14.44am.jpeg" alt="Profile" className="w-full h-full object-cover" />
+              <img src="/my_photo.jpeg" alt="Profile" className="w-full h-full object-cover" />
             </div>
           </div>
           
