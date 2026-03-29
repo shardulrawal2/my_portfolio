@@ -6,6 +6,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, X, Moon, Sun, Leaf } from 'lucide-react';
+import { ShardulAI } from './components/ShardulAI';
 
 // --- Components ---
 
@@ -499,7 +500,7 @@ const Hero = () => {
             className="relative w-56 h-72 md:w-80 md:h-[450px] overflow-hidden hero-image shrink-0 rounded-full md:rounded-[100px] z-10 border-4 border-bg-container shadow-2xl my-4 md:my-0"
           >
             <img 
-              src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=1000&auto=format&fit=crop" 
+              src="https://tmpfiles.org/dl/31174728/whatsappimage2026-03-29at11.14.44am.jpeg" 
               alt="Shardul Rawal" 
               className="w-full h-full object-cover object-top"
               referrerPolicy="no-referrer"
@@ -512,7 +513,7 @@ const Hero = () => {
             animate={{ opacity: 1, x: 0 }}
             whileHover={{ scale: 1.05, rotate: 2, color: 'var(--accent)' }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-            className="text-[15vw] md:text-[9vw] font-serif font-bold text-text-primary leading-none z-20 md:-ml-16 cursor-default transition-colors"
+            className="text-[15vw] md:text-[9vw] font-serif font-bold text-text-primary dark:text-white leading-none z-20 md:-ml-16 cursor-default transition-colors"
           >
             RAWAL
           </motion.h1>
@@ -543,7 +544,7 @@ const Hero = () => {
               {[
                 { icon: Github, label: 'GitHub', href: 'https://github.com/shardulrawal2' },
                 { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/shardul-rawal-548aa8373/' },
-                { icon: Mail, label: 'Email', href: 'mailto:shardulrawal2@gmail.com' }
+                { icon: Mail, label: 'Email', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=shardulrawal2@gmail.com' }
               ].map((social, idx) => (
                 <React.Fragment key={idx}>
                   <MagneticButton>
@@ -582,14 +583,14 @@ const ResumeModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void
         <div className="w-full md:w-1/3 bg-bg-container text-text-primary p-8 overflow-y-auto custom-scrollbar border-r border-border-color print:overflow-visible print:w-1/3">
           <div className="flex justify-center mb-8">
             <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-text-primary/20 shadow-lg">
-              <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=400&auto=format&fit=crop" alt="Profile" className="w-full h-full object-cover" />
+              <img src="https://tmpfiles.org/dl/31174728/whatsappimage2026-03-29at11.14.44am.jpeg" alt="Profile" className="w-full h-full object-cover" />
             </div>
           </div>
           
           <div className="mb-8">
             <h3 className="text-text-primary font-bold tracking-wider mb-4 text-sm uppercase">Contact</h3>
             <ul className="space-y-3 text-sm text-text-secondary">
-              <li className="flex items-center gap-3"><Mail className="w-4 h-4 text-text-primary" /> shardul.paragrawal2025@vitstudent.ac.in</li>
+              <li className="flex items-center gap-3"><Mail className="w-4 h-4 text-text-primary" /> shardulrawal2@gmail.com</li>
               <li className="flex items-center gap-3"><Linkedin className="w-4 h-4 text-text-primary" /> linkedin.com/in/shardul-rawal</li>
               <li className="flex items-center gap-3"><Github className="w-4 h-4 text-text-primary" /> github.com/shardulrawal2</li>
             </ul>
@@ -643,9 +644,13 @@ const ResumeModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void
               <h1 className="text-4xl font-bold text-text-primary mb-2">Shardul Rawal</h1>
               <h2 className="text-xl text-text-secondary font-medium">B.Tech CSE Student | Full Stack & AI Developer</h2>
             </div>
-            <button onClick={() => window.print()} className="hidden sm:inline-flex btn-accent px-4 py-2 rounded-lg text-sm font-medium transition-colors print:hidden">
+            <a 
+              href="/resume.pdf" 
+              download="Shardul_Rawal_Resume.pdf" 
+              className="hidden sm:inline-flex btn-accent px-4 py-2 rounded-lg text-sm font-medium transition-colors print:hidden"
+            >
               Download PDF
-            </button>
+            </a>
           </div>
           
           <p className="text-text-secondary mb-10 leading-relaxed">
@@ -761,7 +766,6 @@ const SelectedWork = () => {
       description: 'A decentralized application leveraging Web3 technologies to issue and verify soulbound tokens for skill credentials, ensuring immutable and verifiable professional achievements on the blockchain.',
       category: 'Full Stack',
       tags: ['Blockchain', 'Web3', 'Smart Contracts'],
-      image: 'https://images.unsplash.com/photo-1639762681485-074b7f4fc286?q=80&w=1600&auto=format&fit=crop',
       link: 'https://paperplane-nine.vercel.app/'
     },
     {
@@ -770,7 +774,6 @@ const SelectedWork = () => {
       description: 'A productivity extension to help manage focus and time.',
       category: 'Full Stack',
       tags: ['Extension', 'Productivity'],
-      image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1600&auto=format&fit=crop',
       link: 'https://github.com/shardulrawal2/focuscrop',
       badge: '⏱️ Made in 24 hrs'
     },
@@ -780,7 +783,6 @@ const SelectedWork = () => {
       description: 'An intelligent backend service for AI-driven assistance.',
       category: 'AI/ML',
       tags: ['AI', 'Backend'],
-      image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1600&auto=format&fit=crop',
       link: 'https://github.com/shardulrawal2/polimorph-backend',
       badge: '⏱️ Made in 24 hrs'
     },
@@ -790,7 +792,6 @@ const SelectedWork = () => {
       description: 'Offline-first chatting app for real-time communication in emergency situations.',
       category: 'Full Stack',
       tags: ['Chat', 'Offline-first', 'Real-time'],
-      image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1600&auto=format&fit=crop',
       link: 'https://meshguard-azure.vercel.app/',
       badge: '🏆 Hackathon Winner'
     },
@@ -800,7 +801,6 @@ const SelectedWork = () => {
       description: 'A full-featured online store with cart and checkout functionality.',
       category: 'Full Stack',
       tags: ['E-commerce', 'Web'],
-      image: 'https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=1600&auto=format&fit=crop',
       link: 'https://github.com/shardulrawal2/ecomm',
       badge: '⏱️ Made in 24 hrs'
     },
@@ -810,7 +810,6 @@ const SelectedWork = () => {
       description: 'AI-powered tool to analyze and evaluate startup pitches.',
       category: 'AI/ML',
       tags: ['AI', 'Analytics'],
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop',
       link: 'https://pitchpulse-opal.vercel.app/',
       badge: '⏱️ Made in 24 hrs'
     },
@@ -820,7 +819,6 @@ const SelectedWork = () => {
       description: 'A secure and intuitive web-based note-taking application.',
       category: 'Full Stack',
       tags: ['Notes', 'Web'],
-      image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1600&auto=format&fit=crop',
       link: 'https://github.com/shardulrawal2/shadowkeep',
       badge: '⏱️ Made in 24 hrs'
     },
@@ -830,7 +828,6 @@ const SelectedWork = () => {
       description: 'A comprehensive UI/UX dashboard for managing IT resources.',
       category: 'Full Stack',
       tags: ['Dashboard', 'UI/UX'],
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop',
       link: '#'
     },
     {
@@ -839,7 +836,6 @@ const SelectedWork = () => {
       description: 'A modern portfolio website built with Next.js.',
       category: 'Full Stack',
       tags: ['Portfolio', 'Next.js'],
-      image: 'https://images.unsplash.com/photo-1518644730709-0835105d9daa?q=80&w=1600&auto=format&fit=crop',
       link: 'https://nextjs-portfolio-eight-puce.vercel.app/'
     },
     {
@@ -848,7 +844,6 @@ const SelectedWork = () => {
       description: 'A mobile application for students to plan their academic journey.',
       category: 'Full Stack',
       tags: ['Flutter', 'Mobile'],
-      image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1600&auto=format&fit=crop',
       link: 'https://github.com/shardulrawal2/university-planner-flutter'
     }
   ];
@@ -899,26 +894,14 @@ const SelectedWork = () => {
               className="group cursor-pointer card-glow rounded-2xl p-4 bg-bg-card border border-border-color"
               onClick={() => setSelectedProject(project)}
             >
-              <div className="relative overflow-hidden rounded-xl mb-6 bg-bg-main aspect-[4/3]">
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  referrerPolicy="no-referrer"
-                />
+              <div className="flex items-start justify-between mb-2">
+                <h4 className="text-xl font-bold text-text-primary">{project.title}</h4>
                 {project.badge && (
-                  <div className="absolute top-4 left-4 bg-yellow-400 text-black text-xs font-bold px-3 py-1.5 rounded-full shadow-lg z-10 flex items-center gap-1">
+                  <div className="bg-yellow-400 text-black text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1">
                     {project.badge}
                   </div>
                 )}
-                {/* Hover Overlay */}
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
-                  <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-xl">
-                    <ArrowUpRight className="w-6 h-6 text-black" />
-                  </div>
-                </div>
               </div>
-              <h4 className="text-xl font-bold mb-2 text-text-primary">{project.title}</h4>
               <p className="text-sm text-text-secondary mb-4 line-clamp-2">{project.description}</p>
               <div className="flex gap-2 flex-wrap">
                 {project.tags.map(tag => (
@@ -946,30 +929,31 @@ const SelectedWork = () => {
               onClick={(e) => e.stopPropagation()}
               className="bg-bg-container w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-border-color flex flex-col max-h-[90vh]"
             >
-              <div className="relative h-64 sm:h-80 w-full shrink-0">
-                <img src={selectedProject.image} alt={selectedProject.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                <button onClick={() => setSelectedProject(null)} className="absolute top-4 right-4 p-2 bg-black/50 hover:bg-black/70 text-white rounded-full backdrop-blur-md transition-colors">
-                  <X className="w-6 h-6" />
-                </button>
-              </div>
               <div className="p-8 overflow-y-auto">
                 <div className="flex justify-between items-start mb-4 gap-4">
                   <h3 className="text-3xl font-bold text-text-primary">{selectedProject.title}</h3>
+                  <div className="flex gap-2">
+                    <button onClick={() => setSelectedProject(null)} className="p-2 bg-bg-card hover:bg-border-color text-text-primary rounded-full transition-colors">
+                      <X className="w-6 h-6" />
+                    </button>
+                  </div>
+                </div>
+                <div className="flex justify-between items-center mb-6">
+                  <div className="flex gap-2 flex-wrap">
+                    {selectedProject.tags.map((tag: string) => (
+                      <span key={tag} className="text-xs font-medium px-3 py-1 border border-border-color rounded-full text-text-secondary">
+                        {tag}
+                      </span>
+                    ))}
+                    {selectedProject.badge && (
+                      <span className="text-xs font-bold px-3 py-1 bg-yellow-400 text-black rounded-full">
+                        {selectedProject.badge}
+                      </span>
+                    )}
+                  </div>
                   <a href={selectedProject.link} target="_blank" rel="noopener noreferrer" className="btn-accent px-6 py-2 rounded-full text-sm font-medium flex items-center gap-2 shrink-0">
                     Visit Site <ArrowUpRight className="w-4 h-4" />
                   </a>
-                </div>
-                <div className="flex gap-2 flex-wrap mb-6">
-                  {selectedProject.tags.map((tag: string) => (
-                    <span key={tag} className="text-xs font-medium px-3 py-1 border border-border-color rounded-full text-text-secondary">
-                      {tag}
-                    </span>
-                  ))}
-                  {selectedProject.badge && (
-                    <span className="text-xs font-bold px-3 py-1 bg-yellow-400 text-black rounded-full">
-                      {selectedProject.badge}
-                    </span>
-                  )}
                 </div>
                 <div className="prose dark:prose-invert max-w-none text-text-secondary">
                   <p className="text-lg leading-relaxed mb-4">{selectedProject.description}</p>
@@ -1132,10 +1116,26 @@ const Education = () => {
 const Publications = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const publications = [
-    { title: 'The Future of AI-Driven System Design', category: 'Tech', description: 'A comprehensive case study exploring how AI is revolutionizing system design, automating infrastructure provisioning, and optimizing performance in real-time. We analyze the shift from manual construction to intelligent orchestration, showcasing a 40% reduction in infrastructure costs.' },
-    { title: 'Cognitive Biases in Modern UI', category: 'Psychology', description: 'An in-depth analysis of how psychological principles, such as the Zeigarnik effect and Fitts\'s Law, influence user behavior and design decisions. This article provides actionable insights for creating more intuitive and engaging web interfaces.' },
-    { title: 'Ethics of Artificial Intelligence', category: 'Philosophy', description: 'Exploring the profound moral implications of AI, from algorithmic bias and data privacy to the existential questions surrounding machine consciousness and autonomy. A critical look at the responsibility of developers in shaping an ethical AI future.' },
-    { title: 'The Architecture of Scalable Web Apps', category: 'Tech', description: 'A deep dive into modern web infrastructure, focusing on microservices, load balancing, and database sharding. This article outlines the strategies necessary to ensure high availability, fault tolerance, and performance at scale.' },
+    { 
+      title: 'The Future of AI-Driven System Design', 
+      category: 'Tech', 
+      description: 'A comprehensive case study exploring how AI is revolutionizing system design, automating infrastructure provisioning, and optimizing performance in real-time. We analyze the shift from manual construction to intelligent orchestration, showcasing a 40% reduction in infrastructure costs. This research delves into the integration of Large Language Models (LLMs) with Infrastructure as Code (IaC) tools like Terraform and Pulumi, enabling developers to describe desired states in natural language and have the system automatically generate and apply the necessary configurations. We also examine the role of predictive analytics in anticipating traffic spikes and proactively scaling resources to maintain peak performance without over-provisioning.' 
+    },
+    { 
+      title: 'Cognitive Biases in Modern UI', 
+      category: 'Psychology', 
+      description: 'An in-depth analysis of how psychological principles, such as the Zeigarnik effect and Fitts\'s Law, influence user behavior and design decisions. This article provides actionable insights for creating more intuitive and engaging web interfaces. We explore how the "Peak-End Rule" can be leveraged to create memorable user journeys, and how understanding "Choice Overload" can help designers simplify complex decision-making processes. The study also covers the impact of "Social Proof" and "Scarcity" in e-commerce environments, providing a balanced view of how these techniques can be used ethically to enhance user experience rather than manipulate it.' 
+    },
+    { 
+      title: 'Ethics of Artificial Intelligence', 
+      category: 'Philosophy', 
+      description: 'Exploring the profound moral implications of AI, from algorithmic bias and data privacy to the existential questions surrounding machine consciousness and autonomy. A critical look at the responsibility of developers in shaping an ethical AI future. This piece discusses the "Trolley Problem" in the context of autonomous vehicles and the challenges of encoding human values into machine-readable logic. We also examine the socio-economic impact of AI-driven automation on the global workforce and the need for new regulatory frameworks that ensure transparency and accountability in AI decision-making. The article concludes with a call for "Value Alignment" – a collaborative effort between technologists, ethicists, and policymakers to ensure AI serves the common good.' 
+    },
+    { 
+      title: 'The Architecture of Scalable Web Apps', 
+      category: 'Tech', 
+      description: 'A deep dive into modern web infrastructure, focusing on microservices, load balancing, and database sharding. This article outlines the strategies necessary to ensure high availability, fault tolerance, and performance at scale. We discuss the transition from monolithic architectures to distributed systems, highlighting the benefits of containerization with Docker and orchestration with Kubernetes. The case study includes a detailed analysis of "Event-Driven Architecture" using message brokers like Kafka and RabbitMQ to decouple services and improve system resilience. We also cover the importance of "Observability" – using distributed tracing, logging, and metrics to maintain a clear view of system health in complex, multi-layered environments.' 
+    },
   ];
 
   return (
@@ -1215,7 +1215,7 @@ const Contact = () => {
           I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
         </p>
         
-        <a href="mailto:shardulrawal2@gmail.com" className="inline-flex items-center gap-3 btn-accent px-8 py-4 rounded-full text-lg font-medium transition-all group shadow-md hover:shadow-lg hover:-translate-y-1">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=shardulrawal2@gmail.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 btn-accent px-8 py-4 rounded-full text-lg font-medium transition-all group shadow-md hover:shadow-lg hover:-translate-y-1">
           Say Hello
           <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
         </a>
@@ -1227,9 +1227,9 @@ const Contact = () => {
           <a href="https://www.linkedin.com/in/shardul-rawal-548aa8373/" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-full border border-border-color hover:bg-text-primary hover:text-bg-container transition-colors font-medium text-sm text-text-primary">
             LinkedIn
           </a>
-          <a href="#" className="px-6 py-3 rounded-full border border-border-color hover:bg-text-primary hover:text-bg-container transition-colors font-medium text-sm text-text-primary flex items-center gap-2">
-            <img src="https://temp-image.com/ib/wS6qlMr30xEB3ew_1774709288.png" alt="Other Socials" className="w-5 h-5 object-contain" />
-            Other Socials
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=shardulrawal2@gmail.com" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-full border border-border-color hover:bg-text-primary hover:text-bg-container transition-colors font-medium text-sm text-text-primary flex items-center gap-2">
+            <Mail className="w-5 h-5" />
+            Gmail
           </a>
         </div>
         
@@ -1266,6 +1266,7 @@ export default function App() {
             <Experience />
             <Contact />
           </main>
+          <ShardulAI />
         </div>
       </div>
     </PageLoadReveal>
